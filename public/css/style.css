@@ -52,7 +52,7 @@ min-height: 100vh;
  }
 
  /* footer */
-.f-info-links a {
+/* .f-info-links a {
    text-decoration: none;
    color: #222222;
    margin-right: 1rem;
@@ -80,7 +80,152 @@ min-height: 100vh;
    justify-content: center;
    align-items: space-evenly;
 
+} */
+footer {
+  margin-top: 2rem !important;
+  background-color: #f7f7f7;
+  border-top: 1px solid #e0e0e0;
+  padding: 3rem 0 1.5rem 0;
+  color: #222222;
+  margin-top: auto;
 }
+
+.f-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* Top Section Layout */
+.f-top {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 2rem;
+  padding-bottom: 2rem;
+}
+
+.f-col h6 {
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: #222222;
+}
+
+.f-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.f-col ul li {
+  margin-bottom: 0.75rem;
+}
+
+.f-col ul li a {
+  color: #555555;
+  text-decoration: none;
+  font-size: 0.875rem;
+  transition: color 0.2s ease, text-decoration 0.2s ease;
+}
+
+.f-col ul li a:hover {
+  text-decoration: underline;
+  color: #000000;
+}
+
+/* Divider */
+.f-divider {
+  border: 0;
+  border-top: 1px solid #dddddd;
+  margin: 0 0 1.5rem 0;
+}
+
+/* Bottom Section Layout */
+.f-bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.875rem;
+}
+
+.f-bottom-left {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.f-bottom-left p {
+  margin: 0;
+  color: #222222;
+}
+
+.f-bottom-left a {
+  color: #222222;
+  text-decoration: none;
+}
+
+.f-bottom-left a:hover {
+  text-decoration: underline;
+}
+
+.f-bottom-left .dot {
+  color: #717171;
+  font-size: 0.75rem;
+}
+
+.f-bottom-right,.f-bottom-left {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.f-lang-curr {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-weight: 500;
+}
+
+.f-lang-curr span {
+  cursor: pointer;
+}
+
+.f-lang-curr span:hover {
+  text-decoration: underline;
+}
+
+.f-socials {
+  display: flex;
+  gap: 1rem;
+}
+
+.f-socials a {
+  color: #222222;
+  font-size: 1.25rem;
+  transition: color 0.2s ease;
+}
+
+.f-socials a:hover {
+  color: #fe424d;
+}
+
+/* Responsive Mobile Rules */
+@media (max-width: 768px) {
+  .f-bottom {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+  }
+
+  .f-bottom-right {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
 
 /* cards */
 .listing-card{
@@ -111,34 +256,75 @@ min-height: 100vh;
    background-color: white;
 }
 
-/* New Page */
-.add-btn{
-   background-color: #fe424d !important;
-   border: none !important;
-}
-
-/* Edit page */
-.edit-btn{
-   background-color: #fe424d !important;
-   border: none !important;
-   width: 6rem;
-}
-
-/* show page */
+/* show */
 .show-img{
-   height: 30vh;
+    height: 40vh;
+    border-radius: 1rem !important;
+    object-fit:cover !important;
+}
+.show-btn{
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+.show-btn button{
+    margin: 0 1rem 0 0;
+
 }
 
-.btns{
-   display: flex;
+/* owner */
+.owner-info{
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    flex-direction: row;
+    margin-top: 1rem;
 }
-.show-card{
-   padding-left: 0;
-   padding-right: 0;
+.Profile-img {
+    height: 2.5rem;
+    width: 2.5rem;
+    border-radius: 50%;
+    overflow: hidden;   
+    margin-right: 1rem;
 }
-.card-body{
-   margin: 1rem 0 1rem 0 ;
+.fa-web-awesome{
+    color: #222222;
+    font-size: 0.7rem;
+    margin: 0 0.3rem 0 0 ;
 }
-.review{
-   margin: 1rem;
+
+.Profile-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
+.profile-name p,h5{
+    margin: 0rem !important;
+    padding: 0 !important;
+    font-size: 0.8rem;
+}
+
+/* liasting review */
+.review-owner-info{
+    margin-bottom: 1rem;
+}
+.review-profile-name p{
+    margin: 0rem !important;
+    padding: 0 !important;
+    font-size: 0.7rem;
+}
+.review-create-date{
+    font-size: 0.7rem;
+    margin-left: 0.5rem;
+}
+.review-profile-name h5{
+    font-size: 1rem;
+}
+.review-card{
+    width: 22.5rem !important;
+}
+.review-rating{
+    display: flex;
+    align-items: center;
+}
+

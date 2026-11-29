@@ -1,90 +1,43 @@
-<% layout("/layouts/boilerplate") %>
-    <div class="row mt-3 ">
-      <div class="col-8 offset-2">
-    <h3>Create a new Listing</h3>
-    <form method="POST" action="/listings" novalidate class="needs-validation" enctype="multipart/form-data">
-      <div class="mb-3">
-        <label for="title" class="form-label">Title</label>
-        <input name="listing[title]" id="title" placeholder="Add a catchy Title" type="text" class="form-control" required />
-        <div class="invalid-feedback">Please choose a title.</div>
-      </div>
-
-      <div class="mb-3">
-              <label for="description" class="form-label">Description</label>
-      <textarea
-        name="listing[description]"
-        id="description"
-        placeholder="Enter Description"
-        type="text" class="form-control"
-        required
-      ></textarea>
-              <div class="invalid-feedback">Please enter a short description</div>
-      </div>
-<!-- 
-      <div class="mb-3">
-        <label for="image" class="form-label"> Image</label>
-        <input name="listing[image]" placeholder="Enter Image URL" type="text" class="form-control" />
-      </div> -->
-
-      <div class="mb-3">
-        <label for="image" class="form-label">Upload Listing Image</label>
-        <input name="listing[image]" type="file" class="form-control" required/>
-        <div class="invalid-feedback">Please enter Image</div>
-      </div>
-
-      <div class="row">
-        <div class="mb-3 col-md-4">
-          <label for="price" class="form-label">Price</label>
-          <input name="listing[price]" id="price" placeholder="1200" class="form-control" required />
-                  <div class="invalid-feedback">Please enter a valid price</div>
-        </div>
-  
-        <div class="mb-3 col-md-8">
-          <label for="country" class="form-label">Country</label>
-          <input name="listing[country]" id="country" placeholder="Bangladesh" type="text" class="form-control" required />
-                  <div class="invalid-feedback">Please provide a valid country</div>
-        </div>
-      </div>
-
-      <div class="mb-3">
-        <label for="location" class="form-label">Location</label>
-        <input
-          name="listing[location]"
-          id="location"
-          placeholder="Chittagong"
-          type="text" class="form-control"
-          required
-        />
-        <div class="invalid-feedback">Please provide a valid location</div>
-      </div>
-
-       <!-- add filter catagory -->
+<% layout('/layouts/boilerplate') -%>
+    <div class="row  mt-3  mb-5">
+    <div class="col-8 offset-2">
+    <h3>Create new Listings :</h3>
+    <form action="/listings" method="POST" novalidate class="needs-validation" enctype="multipart/form-data">
         <div class="mb-3">
-          <label for="category" class="form-label">Category</label>
-            <select 
-                class="form-select" 
-                id="category" 
-                name="listing[category]" 
-                required
-            >
-                  <option value="" disabled selected>Select a Category</option>
-                  <option value="Trending">Trending</option>
-                  <option value="Rooms">Rooms</option>
-                  <option value="Iconic Cities">Iconic Cities</option>
-                  <option value="Mountain">Mountain</option>
-                  <option value="Castel">Castel</option>
-                  <option value="Amazing Pool">Amazing Pool</option>
-                  <option value="Camping">Camping</option>
-                  <option value="Arctic">Arctic</option>
-                  <option value="Arctic">Others</option>
-              </select>
-          <div class="invalid-feedback">Please select a category</div>
-              </div>
-
-      <button class="btn btn-dark add-btn mt-3 mb-5">Add</button>
-
+            <label for="title"  class="form-label">Enter Title :</label>
+            <input type="text" name="listing[title]" class="form-control" id="title" placeholder="Enter Title" required>
+            <div class="invalid-feedback">Please provide a valid Title.</div>
+        </div>
+        <div class="mb-3">
+            <label for="description"  class="form-label">Enter Description :</label>
+            <textarea type="text" name="listing[description]" class="form-control" id="description" placeholder="Enter description" required></textarea>
+            <div class="invalid-feedback">Please provide a valid Description.</div>
+        </div>
+        <!-- <div class="mb-3">
+            <label for="image"  class="form-label">Enter image URL :</label>
+            <input type="text" name="listing[image][url]" class="form-control" id="image" placeholder="Enter image Url">
+        </div> -->
+        <div class="mb-3">
+            <label for="image"  class="form-label">upload listing image:</label>
+            <input type="file" name="listing[image]" class="form-control" id="image" placeholder="Enter image Url" required>
+        </div>
+        <div class="mb-3">
+            <label for="price"  class="form-label">Enter Price :</label>
+            <input  name="listing[price]" class="form-control" id="price" placeholder="Enter price" required>
+            <div class="invalid-feedback">Please provide a valid Price.</div>
+        </div>
+        <div class="mb-3">
+            <label for="location"  class="form-label">Enter Location :</label>
+            <input type="text" name="listing[location]" class="form-control" id="location" placeholder="Enter location" required>
+            <div class="invalid-feedback">Please provide a valid Location.</div>
+        </div>
+        <div class="mb-3">
+            <label for="country"  class="form-label">Enter country :</label>
+            <input type="text" name="listing[country]" class="form-control" id="country" placeholder="Enter country" required>
+            <div class="invalid-feedback">Please provide a valid Country.</div>
+        </div>
+        <button class="btn btn-dark add-btn">Add Listing</button>
     </form>
-
     </div>
-</div>
+    </div>
 

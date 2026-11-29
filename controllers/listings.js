@@ -5,30 +5,48 @@ const Listing = require("../models/listing")
 // controllers/listings.js
 
 module.exports.index = async (req, res) => {
-    let search = req.query.search ? req.query.search.trim() : "";
-    const category = req.query.category;
-    
-    let filter = {};
-    let allListings;
-    
-    const isCategoryFilterUsed = !!category; // category প্যারামিটার থাকলে true
-    const isSearchFilterUsed = search.length > 0; // search টেক্সট থাকলে true
+  let search = req.query.search ? req.query.search.trim() : "";
+  const category = req.query.category;
 
-    if (isCategoryFilterUsed) {
-        filter.category = category;
-    }
-    
-    if (isSearchFilterUsed) {
-        filter.title = { $regex: search, $options: "i" };
-    }
-    allListings = await Listing.find(filter);
-    if (allListings.length === 0) {
-        if (isCategoryFilterUsed && !isSearchFilterUsed) {
-            allListings = await Listing.find({});
-        }
-    }
+  // 🔴 [পরিবর্তন ১]: Pagination এর জন্য পেজ নম্বর এবং লিমিট সেট করা
+  let page = parseInt(req.query.page) || 1; // বর্তমান পেজ (ডিফল্ট ১)
+  let limit = 15; // প্রতি পেজে যতটি listing দেখাতে চান
+  let skip = (page - 1) * limit;
 
-    res.render("listings/index.ejs", { allListings, search });
+  let filter = {};
+
+  const isCategoryFilterUsed = !!category;
+  const isSearchFilterUsed = search.length > 0;
+
+  if (isCategoryFilterUsed) {
+    filter.category = category;
+  }
+
+  if (isSearchFilterUsed) {
+    filter.title = { $regex: search, $options: "i" };
+  }
+
+  // 🔴 [পরিবর্তন ২]: ফিল্টার অনুযায়ী মোট কতটি ডাটা আছে তা গণনা করা
+  let count = await Listing.countDocuments(filter);
+
+  if (count === 0 && isCategoryFilterUsed && !isSearchFilterUsed) {
+    filter = {};
+    count = await Listing.countDocuments(filter);
+  }
+
+  // 🔴 [পরিবর্তন ৩]: skip() এবং limit() ব্যবহার করে ডাটা তুলে আনা
+  let allListings = await Listing.find(filter).skip(skip).limit(limit);
+
+  let totalPages = Math.ceil(count / limit);
+
+  // 🔴 [পরিবর্তন ৪]: EJS-এ currentPage, totalPages এবং category পাস করা
+  res.render("listings/index.ejs", {
+    allListings,
+    search,
+    category,
+    currentPage: page,
+    totalPages,
+  });
 };
 
 
