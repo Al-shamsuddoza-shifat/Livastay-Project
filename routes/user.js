@@ -5,6 +5,12 @@ const wrapAsync = require("../utils/wrapAsync.js");
 const passport = require("passport");
 const { saveRedirectUrl } = require("../middleware.js");
 const userController = require("../controllers/users.js");
+const listingController = require("../controllers/listings.js");
+
+router
+  .route("/")
+  .get(wrapAsync(listingController.index)) //3rd api route - index route
+
 
 router.route("/signup")
 .get(userController.renderSignupForm)
